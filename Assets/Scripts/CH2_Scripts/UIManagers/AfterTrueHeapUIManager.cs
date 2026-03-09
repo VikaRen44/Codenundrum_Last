@@ -21,8 +21,8 @@ public class AfterTrueHeapManager : MonoBehaviour
     void Start()
     {
         // Hide UI at start
-        choiceAButton.SetActive(false);
-        choiceBButton.SetActive(false);
+        if (choiceAButton != null) choiceAButton.SetActive(false);
+        if (choiceBButton != null) choiceBButton.SetActive(false);
 
         if (proceedPanel != null)
             proceedPanel.SetActive(false);
@@ -37,7 +37,8 @@ public class AfterTrueHeapManager : MonoBehaviour
                 "She must be feeling very nervous on the sudden role that was pitched to her.")
         };
 
-        dialogueManager.StartDialogue(reflectionLines);
+        if (dialogueManager != null)
+            dialogueManager.StartDialogue(reflectionLines);
     }
 
     void Update()
@@ -51,10 +52,16 @@ public class AfterTrueHeapManager : MonoBehaviour
         {
             firstChoicesShown = true;
 
-            continueButton.SetActive(false);
+            if (continueButton != null)
+                continueButton.SetActive(false);
 
-            choiceAButton.SetActive(true);
-            choiceBButton.SetActive(true);
+            // IMPORTANT: freeze dialogue input while choices are shown
+            dialogueManager.enabled = false;
+
+            if (choiceAButton != null) choiceAButton.SetActive(true);
+            if (choiceBButton != null) choiceBButton.SetActive(true);
+
+            return;
         }
 
         // Detect the final dialogue line from either branch
@@ -67,8 +74,8 @@ public class AfterTrueHeapManager : MonoBehaviour
             }
         }
 
-        // Player presses E to show proceed panel
-        if (waitingForProceed && Keyboard.current.eKey.wasPressedThisFrame)
+        // Only allow E to show proceed panel once branch dialogue is active again
+        if (waitingForProceed && Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
         {
             ShowProceedPanel();
         }
@@ -80,6 +87,48 @@ public class AfterTrueHeapManager : MonoBehaviour
             proceedPanel.SetActive(true);
 
         waitingForProceed = false;
+    }
+
+    // Call this from Choice A button
+    public void OnChoiceA()
+    {
+        if (choiceAButton != null) choiceAButton.SetActive(false);
+        if (choiceBButton != null) choiceBButton.SetActive(false);
+
+        // Re-enable dialogue so the branch dialogue can continue
+        if (dialogueManager != null)
+            dialogueManager.enabled = true;
+
+        DialogueLine[] branchLines =
+        {
+            new DialogueLine("Mouse", "Mouse_Happy",
+                "Maybe telling her she’s doing well will help."),
+            new DialogueLine("Mouse", "Mouse_Neutral",
+                "It'll lift some of the nervousness she has right now.")
+        };
+
+        dialogueManager.StartDialogue(branchLines);
+    }
+
+    // Call this from Choice B button
+    public void OnChoiceB()
+    {
+        if (choiceAButton != null) choiceAButton.SetActive(false);
+        if (choiceBButton != null) choiceBButton.SetActive(false);
+
+        // Re-enable dialogue so the branch dialogue can continue
+        if (dialogueManager != null)
+            dialogueManager.enabled = true;
+
+        DialogueLine[] branchLines =
+        {
+            new DialogueLine("Mouse", "Mouse_Neutral",
+                "Maybe helping with the next task is better."),
+            new DialogueLine("Mouse", "Mouse_Happy",
+                "Let's go organize the props next!")
+        };
+
+        dialogueManager.StartDialogue(branchLines);
     }
 
     // Proceed button → QuickSort scene

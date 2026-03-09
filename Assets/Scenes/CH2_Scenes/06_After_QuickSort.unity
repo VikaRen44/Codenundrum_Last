@@ -1517,9 +1517,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 896310435}
-        m_TargetAssemblyTypeName: QSUIManager, Assembly-CSharp
-        m_MethodName: GoToNextScene
+      - m_Target: {fileID: 1035051691}
+        m_TargetAssemblyTypeName: BranchChoice, Assembly-CSharp
+        m_MethodName: ChooseA
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1745,11 +1745,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QSUIManager
   dialogueManager: {fileID: 1166681350}
-  choiceAButton: {fileID: 835032129}
-  choiceBButton: {fileID: 1237696157}
-  proceedPanel: {fileID: 703723879}
+  choiceAButton: {fileID: 703723879}
+  choiceBButton: {fileID: 1620953487}
   continueButton: {fileID: 1620953487}
-  inputBlockDuration: 0.2
+  proceedPanel: {fileID: 703723879}
 --- !u!1 &1035051690
 GameObject:
   m_ObjectHideFlags: 0
